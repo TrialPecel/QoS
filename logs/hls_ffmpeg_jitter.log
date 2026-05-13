@@ -1,0 +1,4 @@
+[vost#0:0 @ 0x558c33f7b500] Unknown encoder 'libx264'
+[vost#0:0 @ 0x558c33f7b500] Error selecting an encoder
+Error opening output file /srv/hls_p8/stream.m3u8.
+Error opening output files: Encoder not found

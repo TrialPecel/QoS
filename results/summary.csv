@@ -1,0 +1,5 @@
+scenario,desc,tc_rule,ping_avg_ms,ping_mdev_ms,ping_loss_pct,mqtt_q0,mqtt_q1,hls_startup_ms,hls_total_ready_ms,rtsp_surrogate_ms,nfs_time_s,nfs_rate
+baseline,"Tanpa impairment","NONE",0.103,0.014,0,"recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan","recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan",233,6320,6027,NA,"NA"
+delay100,"Delay tetap 100ms","netem delay 100ms",200.333,0.149,0,"recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan","recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan",417,16591,6026,NA,"NA"
+jitter,"Delay 100ms + Jitter 30ms","netem delay 100ms 30ms distribution normal",183.797,53.235,0,"recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan","recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan",450,16756,6025,NA,"NA"
+loss5,"Packet loss 5%","netem loss 5%",0.119,0.014,0,"recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan","recv=0/20 lost=20 avg_ms=nan min_ms=nan max_ms=nan",222,14527,6024,NA,"NA"
