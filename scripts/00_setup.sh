@@ -1,12 +1,32 @@
 #!/usr/bin/env bash
 # Setup Fedora 44 untuk Modul 8 QoS
-set -e
+# NOTE: sengaja TIDAK pakai `set -e` karena `dnf install` bisa gagal
+# pada paket yang sudah terpasang dengan nama berbeda (mis. ffmpeg-free
+# vs ffmpeg). Kita cek keberadaan binary, bukan status dnf.
 source "$(dirname "$0")/config.sh"
 
-echo "=== [00_setup] Install paket (Fedora) ==="
-sudo dnf install -y iproute-tc iperf3 htop iftop nload iputils \
-                    mosquitto mosquitto-clients \
-                    nfs-utils nginx ffmpeg bc jq >/dev/null
+echo "=== [00_setup] Install paket (Fedora, best-effort) ==="
+# Paket inti yang wajib ada. `mosquitto-clients` TIDAK ada di Fedora
+# (sudah dibundel di paket `mosquitto`). ffmpeg-free cukup, tidak perlu
+# ffmpeg dari rpmfusion.
+sudo dnf install -y --skip-unavailable --skip-broken \
+    iproute-tc iperf3 htop iftop nload iputils \
+    mosquitto nfs-utils nginx bc jq 2>&1 | tail -5 || true
+
+# Pastikan ffmpeg ada (ffmpeg-free OK)
+if ! command -v ffmpeg >/dev/null; then
+    sudo dnf install -y --skip-unavailable ffmpeg-free 2>&1 | tail -3 || true
+fi
+
+# Verifikasi binary yang kita butuhkan benar-benar ada
+missing=0
+for b in tc mosquitto mosquitto_pub mosquitto_sub ffmpeg ffprobe curl nginx dd; do
+    if ! command -v "$b" >/dev/null; then
+        echo "   ! MISSING: $b"; missing=1
+    fi
+done
+[[ $missing -eq 1 ]] && { echo "Ada binary hilang, stop."; exit 1; }
+echo "   Semua binary tersedia."
 
 echo "=== [00_setup] Info sistem ==="
 {

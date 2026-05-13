@@ -1,4 +1,4 @@
-[vost#0:0 @ 0x55fc603d2940] Unknown encoder 'libx264'
-[vost#0:0 @ 0x55fc603d2940] Error selecting an encoder
+[vost#0:0 @ 0x55bb5c6f0940] Unknown encoder 'libx264'
+[vost#0:0 @ 0x55bb5c6f0940] Error selecting an encoder
 Error opening output file udp://127.0.0.1:5004?pkt_size=1316.
 Error opening output files: Encoder not found
