@@ -1,1 +1,7 @@
 scenario,desc,tc_rule,ping_avg_ms,ping_mdev_ms,ping_loss_pct,mqtt_q0,mqtt_q1,hls_startup_ms,hls_total_ready_ms,rtsp_surrogate_ms,nfs_time_s,nfs_rate
+baseline,"Tanpa impairment","NONE",0.114,0.033,0,"recv=20/20 lost=0 avg_ms=6.22 min_ms=5.64 max_ms=6.66","recv=20/20 lost=0 avg_ms=6.01 min_ms=3.41 max_ms=7.67",133,5980,6019,NA,"NA"
+delay100,"Delay tetap 100ms","netem delay 100ms",200.506,0.248,0,"recv=20/20 lost=0 avg_ms=604.85 min_ms=603.04 max_ms=607.15","recv=20/20 lost=0 avg_ms=606.17 min_ms=605.30 max_ms=606.93",322,15953,6011,NA,"NA"
+jitter,"Delay 100ms + Jitter 30ms","netem delay 100ms 30ms distribution normal",195.784,33.799,0,"recv=20/20 lost=0 avg_ms=622.59 min_ms=512.14 max_ms=735.45","recv=20/20 lost=0 avg_ms=589.65 min_ms=463.09 max_ms=745.09",354,16327,6011,NA,"NA"
+loss5,"Packet loss 5%","netem loss 5%",0.140,0.028,5,"recv=16/20 lost=4 avg_ms=3.96 min_ms=2.85 max_ms=4.78","recv=20/20 lost=0 avg_ms=99.06 min_ms=3.38 max_ms=1034.29",119,7625,6011,NA,"NA"
+delay_loss,"Delay 100ms + Loss 3%","netem delay 100ms loss 3%",200.706,0.104,0,"recv=20/20 lost=0 avg_ms=710.19 min_ms=604.68 max_ms=1657.37","recv=16/20 lost=4 avg_ms=779.91 min_ms=605.49 max_ms=1611.85",323,16953,6011,NA,"NA"
+rate1mbit,"Rate limit 1mbit (tbf)","tbf rate 1mbit burst 32kbit latency 400ms",0.147,0.023,0,"recv=20/20 lost=0 avg_ms=3.64 min_ms=2.82 max_ms=4.30","recv=20/20 lost=0 avg_ms=3.84 min_ms=3.15 max_ms=4.49",118,5631,6011,NA,"NA"

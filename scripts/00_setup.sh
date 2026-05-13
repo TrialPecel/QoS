@@ -101,9 +101,33 @@ EOF
 # SELinux: izinkan nginx baca /srv/hls_p8 (Fedora biasanya enforcing)
 sudo chcon -Rt httpd_sys_content_t "$HLS_PATH" 2>/dev/null || true
 sudo setsebool -P httpd_read_user_content 1 2>/dev/null || true
-sudo systemctl enable --now nginx
-sudo nginx -t && sudo systemctl restart nginx
-echo "   HLS server -> http://127.0.0.1:${HLS_PORT}/"
+
+# SELinux: izinkan nginx bind ke port custom 8088.
+# Tanpa ini nginx gagal start dengan error "Permission denied bind()".
+if command -v semanage >/dev/null; then
+    sudo semanage port -a -t http_port_t -p tcp "$HLS_PORT" 2>/dev/null \
+        || sudo semanage port -m -t http_port_t -p tcp "$HLS_PORT" 2>/dev/null \
+        || true
+else
+    sudo dnf install -y policycoreutils-python-utils >/dev/null 2>&1 || true
+    sudo semanage port -a -t http_port_t -p tcp "$HLS_PORT" 2>/dev/null || true
+fi
+
+# Cek apakah port sudah dipakai proses lain
+if ss -tlnp 2>/dev/null | grep -q ":${HLS_PORT} "; then
+    echo "   ! Port ${HLS_PORT} sudah dipakai proses lain. Coba ganti HLS_PORT di config.sh"
+fi
+
+sudo systemctl enable --now nginx 2>/dev/null || true
+sudo nginx -t
+sudo systemctl restart nginx
+sleep 1
+if systemctl is-active --quiet nginx; then
+    echo "   HLS server -> http://127.0.0.1:${HLS_PORT}/  (nginx aktif)"
+else
+    echo "   ! nginx GAGAL start. Cek: sudo journalctl -xeu nginx --no-pager | tail -20"
+    sudo journalctl -xeu nginx --no-pager 2>&1 | tail -10
+fi
 
 echo "=== [00_setup] Firewall (buka port lokal) ==="
 for p in $MQTT_PORT $RTSP_PORT $HLS_PORT 2049; do

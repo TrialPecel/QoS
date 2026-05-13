@@ -16,7 +16,8 @@ dd if=/dev/zero of="$NFS_TEST_FILE" bs=1M count="$NFS_TEST_SIZE_MB" \
 # Parse "X bytes (Y MB, Z MiB) copied, T s, R MB/s"
 LINE=$(grep -E 'copied' "$OUT" | tail -1)
 TIME_S=$(echo "$LINE" | grep -oE '[0-9.]+ s' | head -1 | awk '{print $1}')
-RATE=$(echo "$LINE" | grep -oE '[0-9.]+ [GM]B/s' | tail -1)
+# Gabungkan angka+unit jadi satu token tanpa spasi, mis "94.4MB/s"
+RATE=$(echo "$LINE" | grep -oE '[0-9.]+ [GM]B/s' | tail -1 | tr -d ' ')
 
 rm -f "$NFS_TEST_FILE" 2>/dev/null || true
 echo "nfs_time_s=${TIME_S:-NA} nfs_rate=${RATE:-NA}"

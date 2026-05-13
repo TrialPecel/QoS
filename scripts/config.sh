@@ -16,7 +16,9 @@ export MQTT_EVENTS=20
 
 # RTSP / HLS
 export RTSP_PORT=8554
-export HLS_PORT=8088
+# Port 8080 dipilih karena sudah termasuk http_port_t di SELinux Fedora
+# (tidak perlu `semanage port -a`).
+export HLS_PORT=8080
 export HLS_PATH="/srv/hls_p8"
 export HLS_PLAYLIST="http://127.0.0.1:${HLS_PORT}/stream.m3u8"
 

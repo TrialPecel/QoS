@@ -1,1 +1,97 @@
 [
+  {
+    "scenario": "baseline",
+    "desc": "Tanpa impairment",
+    "tc_rule": "NONE",
+    "ping_avg_ms": "0.114",
+    "ping_mdev_ms": "0.033",
+    "ping_loss_pct": "0",
+    "mqtt_q0": "recv=20/20 lost=0 avg_ms=6.22 min_ms=5.64 max_ms=6.66",
+    "mqtt_q1": "recv=20/20 lost=0 avg_ms=6.01 min_ms=3.41 max_ms=7.67",
+    "hls_startup_ms": "133",
+    "hls_total_ready_ms": "5980",
+    "rtsp_surrogate_ms": "6019",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+,
+  {
+    "scenario": "delay100",
+    "desc": "Delay tetap 100ms",
+    "tc_rule": "netem delay 100ms",
+    "ping_avg_ms": "200.506",
+    "ping_mdev_ms": "0.248",
+    "ping_loss_pct": "0",
+    "mqtt_q0": "recv=20/20 lost=0 avg_ms=604.85 min_ms=603.04 max_ms=607.15",
+    "mqtt_q1": "recv=20/20 lost=0 avg_ms=606.17 min_ms=605.30 max_ms=606.93",
+    "hls_startup_ms": "322",
+    "hls_total_ready_ms": "15953",
+    "rtsp_surrogate_ms": "6011",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+,
+  {
+    "scenario": "jitter",
+    "desc": "Delay 100ms + Jitter 30ms",
+    "tc_rule": "netem delay 100ms 30ms distribution normal",
+    "ping_avg_ms": "195.784",
+    "ping_mdev_ms": "33.799",
+    "ping_loss_pct": "0",
+    "mqtt_q0": "recv=20/20 lost=0 avg_ms=622.59 min_ms=512.14 max_ms=735.45",
+    "mqtt_q1": "recv=20/20 lost=0 avg_ms=589.65 min_ms=463.09 max_ms=745.09",
+    "hls_startup_ms": "354",
+    "hls_total_ready_ms": "16327",
+    "rtsp_surrogate_ms": "6011",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+,
+  {
+    "scenario": "loss5",
+    "desc": "Packet loss 5%",
+    "tc_rule": "netem loss 5%",
+    "ping_avg_ms": "0.140",
+    "ping_mdev_ms": "0.028",
+    "ping_loss_pct": "5",
+    "mqtt_q0": "recv=16/20 lost=4 avg_ms=3.96 min_ms=2.85 max_ms=4.78",
+    "mqtt_q1": "recv=20/20 lost=0 avg_ms=99.06 min_ms=3.38 max_ms=1034.29",
+    "hls_startup_ms": "119",
+    "hls_total_ready_ms": "7625",
+    "rtsp_surrogate_ms": "6011",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+,
+  {
+    "scenario": "delay_loss",
+    "desc": "Delay 100ms + Loss 3%",
+    "tc_rule": "netem delay 100ms loss 3%",
+    "ping_avg_ms": "200.706",
+    "ping_mdev_ms": "0.104",
+    "ping_loss_pct": "0",
+    "mqtt_q0": "recv=20/20 lost=0 avg_ms=710.19 min_ms=604.68 max_ms=1657.37",
+    "mqtt_q1": "recv=16/20 lost=4 avg_ms=779.91 min_ms=605.49 max_ms=1611.85",
+    "hls_startup_ms": "323",
+    "hls_total_ready_ms": "16953",
+    "rtsp_surrogate_ms": "6011",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+,
+  {
+    "scenario": "rate1mbit",
+    "desc": "Rate limit 1mbit (tbf)",
+    "tc_rule": "tbf rate 1mbit burst 32kbit latency 400ms",
+    "ping_avg_ms": "0.147",
+    "ping_mdev_ms": "0.023",
+    "ping_loss_pct": "0",
+    "mqtt_q0": "recv=20/20 lost=0 avg_ms=3.64 min_ms=2.82 max_ms=4.30",
+    "mqtt_q1": "recv=20/20 lost=0 avg_ms=3.84 min_ms=3.15 max_ms=4.49",
+    "hls_startup_ms": "118",
+    "hls_total_ready_ms": "5631",
+    "rtsp_surrogate_ms": "6011",
+    "nfs_time_s": "NA",
+    "nfs_rate": "NA"
+  }
+]

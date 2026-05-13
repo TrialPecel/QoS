@@ -1,2 +1,2 @@
-[tcp @ 0x560cbb0fe5c0] Connection to tcp://127.0.0.1:8088 failed: Connection refused
-http://127.0.0.1:8088/stream.m3u8: Connection refused
+[tcp @ 0x5585dfd145c0] Connection to tcp://127.0.0.1:8080 failed: Connection refused
+http://127.0.0.1:8080/stream.m3u8: Connection refused

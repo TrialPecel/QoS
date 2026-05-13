@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Orkestrator utama: untuk tiap skenario -> apply tc -> jalankan semua test -> reset
-set -u
+# NOTE: tanpa `set -u` — beberapa variabel bisa jadi kosong saat parsing
+# gagal (mis. NFS timeout). Kita prefer log terus daripada berhenti.
 source "$(dirname "$0")/config.sh"
 source "$(dirname "$0")/tc_helpers.sh"
+
+# Default semua variabel yang akan di-eval, supaya kalau test script error
+# kita tidak kena unbound variable.
+ping_avg_ms=NA; ping_mdev_ms=NA; ping_loss_pct=NA
+hls_startup_ms=NA; hls_total_ready_ms=NA; rtsp_surrogate_ms=NA
+nfs_time_s=NA; nfs_rate=NA
 
 SUMMARY_CSV="$RESULT_DIR/summary.csv"
 SUMMARY_JSON="$RESULT_DIR/summary.json"
@@ -22,6 +29,11 @@ for entry in "${SCENARIOS[@]}"; do
   tc_apply "$RULE"
   # simpan qdisc aktif
   tc_show | tee "$LOG_DIR/qdisc_${NAME}.txt"
+
+  # Reset default per-iterasi
+  ping_avg_ms=NA; ping_mdev_ms=NA; ping_loss_pct=NA
+  hls_startup_ms=NA; hls_total_ready_ms=NA; rtsp_surrogate_ms=NA
+  nfs_time_s=NA; nfs_rate=NA
 
   # 1) ping
   PING_LINE=$(bash "$(dirname "$0")/test_ping.sh" "$NAME")
