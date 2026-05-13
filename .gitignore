@@ -1,0 +1,16 @@
+# Artefak besar / sementara
+*.bin
+*.ts
+screenshots/*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
